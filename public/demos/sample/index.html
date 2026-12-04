@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sample demo</title>
+<style>html,body{margin:0;height:100%;background:#111210;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+let w, h, mx = 0.5, my = 0.5, px = 0, py = 0, pulse = 0;
+const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+addEventListener('resize', resize); resize();
+const move = (e) => { const t = e.touches ? e.touches[0] : e; mx = t.clientX / w; my = t.clientY / h; };
+addEventListener('pointermove', move);
+addEventListener('touchmove', move, { passive: true });
+addEventListener('keydown', (e) => { if (e.code === 'Space') pulse = 1; });
+addEventListener('touchstart', (e) => { if (e.touches.length > 1) pulse = 1; }, { passive: true });
+px = w / 2; py = h / 2;
+(function loop() {
+  px += (mx * w - px) * 0.08; py += (my * h - py) * 0.08;
+  pulse *= 0.93;
+  x.fillStyle = 'rgba(17,18,16,0.2)'; x.fillRect(0, 0, w, h);
+  x.beginPath(); x.arc(px, py, 18 + pulse * 70, 0, Math.PI * 2);
+  x.fillStyle = '#C5F36A'; x.fill();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

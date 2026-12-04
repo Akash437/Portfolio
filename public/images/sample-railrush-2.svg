@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#292c26"/>
+  <g fill="#3c4835" stroke="#697c58" stroke-width="4">
+    <path d="M280 265 380 205 480 265 480 380 380 440 280 380Z"/>
+    <path d="M485 265 585 205 685 265 685 380 585 440 485 380Z"/>
+    <path d="M690 265 790 205 890 265 890 380 790 440 690 380Z"/>
+    <path d="M382 445 482 385 582 445 582 560 482 620 382 560Z"/>
+    <path d="M587 445 687 385 787 445 787 560 687 620 587 560Z"/>
+  </g>
+  <path d="M380 325h205l102 175" fill="none" stroke="#c5f36a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="687" cy="500" r="23" fill="#c5f36a"/>
+  <text x="64" y="790" fill="#f1f0e9" font-family="sans-serif" font-size="54">RailRush / sample image</text>
+  <text x="64" y="842" fill="#a5a59a" font-family="sans-serif" font-size="26">Replace with a gameplay screenshot</text>
+</svg>

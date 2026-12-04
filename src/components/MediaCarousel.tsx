@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import type { Project, ProjectSlide } from '../content';
+import { asset } from '../site';
+import { Cover } from './ui';
+
+export function youtubeEmbed(url: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+  const host = parsed.hostname.toLowerCase();
+  let id: string | null = null;
+  if (host === 'youtu.be') {
+    id = parsed.pathname.split('/')[1];
+  } else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com'].includes(host)) {
+    const parts = parsed.pathname.split('/');
+    id = parts[1] === 'embed' || parts[1] === 'shorts' ? parts[2] : parsed.searchParams.get('v');
+  }
+  return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+}
+
+function projectSlides(project: Project): ProjectSlide[] {
+  if (project.slides) return project.slides;
+  const slides: ProjectSlide[] = [];
+  if (project.video) slides.push({ type: 'video', src: project.video });
+  if (project.cover) slides.push({ type: 'image', src: project.cover, alt: `${project.title} cover` });
+  project.gallery.forEach((src, index) => {
+    slides.push({ type: 'image', src, alt: `${project.title} screenshot ${index + 1}` });
+  });
+  return slides;
+}
+
+export default function MediaCarousel({ project }: { project: Project }) {
+  const slides = projectSlides(project);
+  const [index, setIndex] = useState(0);
+  const slide = slides[index];
+  const embed = slide?.type === 'video' ? youtubeEmbed(slide.src) : null;
+
+  if (!slide) return <Cover project={project} ratio="16 / 9" />;
+
+  return (
+    <section className="media-carousel" aria-label={`${project.title} media`} aria-roledescription="carousel">
+      <div className="carousel-stage" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`}>
+        {slide.type === 'image' ? (
+          <img src={asset(slide.src)} alt={slide.alt} />
+        ) : embed ? (
+          <iframe src={embed} title={`${project.title} video ${index + 1}`} allowFullScreen />
+        ) : (
+          <p className="carousel-error">This video URL is not a valid YouTube link: {slide.src}</p>
+        )}
+      </div>
+      {slides.length > 1 && (
+        <div className="carousel-controls">
+          <button type="button" className="chip" onClick={() => setIndex((index + slides.length - 1) % slides.length)}>
+            ← Previous
+          </button>
+          <div className="carousel-pagination" role="group" aria-label="Choose slide">
+            {slides.map((item, i) => (
+              <button
+                type="button"
+                key={`${item.type}-${i}`}
+                className="carousel-page"
+                aria-label={`Show ${item.type} slide ${i + 1}`}
+                aria-current={i === index ? 'true' : undefined}
+                onClick={() => setIndex(i)}
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          <span className="meta carousel-count" aria-live="polite">{index + 1} / {slides.length}</span>
+          <button type="button" className="chip" onClick={() => setIndex((index + 1) % slides.length)}>
+            Next →
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
