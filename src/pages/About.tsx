@@ -1,23 +1,25 @@
-import { site } from '../site';
+import { asset, site } from '../site';
 import { ContactBlock, ResumeButton } from '../components/ui';
 
 export default function About() {
   return (
     <>
-      <div className="section container about-grid">
-        <div>
+      <div className={`section container about-grid${site.profilePhoto ? ' has-portrait' : ''}`}>
+        <div className="about-intro">
+          {site.profilePhoto && (
+            <img className="about-portrait" src={asset(site.profilePhoto)} alt={`Portrait of ${site.name}`} />
+          )}
           <div className="eyebrow accent">About</div>
           <h1 className="page-title">The person behind the projects.</h1>
         </div>
         <div className="prose">
           <p>
-            I'm {site.name}, an independent game developer and 3D artist based in {site.location}. I enjoy building
-            interactive experiences and understanding how things work — from the feel of a gameplay mechanic to the
-            systems and tools behind it.
+            I'm {site.name}, a Senior Game Engineer at [x]cube LABS, part of PurpleTalk, based in {site.location}.
+            After hours, I build independent projects and bring the game ideas in my head to life.
           </p>
           <p>
-            I work across game development, 3D art and creative technology. I like moving between making a playable
-            prototype, building a useful tool and creating the world or object that brings an idea to life.
+            I enjoy taking a game from its first spark through to a playable experience, working across gameplay,
+            systems, tools, and the worlds that make an idea feel real.
           </p>
           <p>
             This site is a living collection of things I've shipped, things I'm building and experiments that teach me
@@ -33,6 +35,35 @@ export default function About() {
           </div>
         </div>
       </div>
+      {site.experience.length > 0 && (
+        <section className="section container experience-section" aria-labelledby="experience-title">
+          <div className="eyebrow accent">Experience</div>
+          <h2 id="experience-title">Professional experience.</h2>
+          <div className="experience-list">
+            {site.experience.map((job) => (
+              <article className="experience-card" key={`${job.company}-${job.role}-${job.period}`}>
+                <div className="experience-heading">
+                  <div>
+                    <h3>{job.company}</h3>
+                    <p>{job.role}</p>
+                  </div>
+                  <span className="meta">{job.period}</span>
+                </div>
+                {job.contributions.length > 0 && (
+                  <ul>
+                    {job.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                  </ul>
+                )}
+                {job.projectUrl && (
+                  <a className="btn experience-sample" href={job.projectUrl} target="_blank" rel="noreferrer noopener">
+                    View project <span aria-hidden>↗</span>
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <ContactBlock />
     </>
   );

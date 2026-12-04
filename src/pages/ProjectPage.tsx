@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { bySlug, typeLabel } from '../content';
 import { asset, site } from '../site';
 import Demo from '../components/Demo';
-import MediaCarousel, { youtubeEmbed } from '../components/MediaCarousel';
+import MediaCarousel, { youtubeEmbed, youtubeWatchUrl } from '../components/MediaCarousel';
 import { Cover, Markdown, Meta } from '../components/ui';
 
 export default function ProjectPage() {
@@ -29,6 +29,7 @@ export default function ProjectPage() {
 
   const back = p.type === 'experiment' ? '/playground' : '/work';
   const embed = p.video ? youtubeEmbed(p.video) : null;
+  const watchUrl = p.video ? youtubeWatchUrl(p.video) : null;
   const hasCarousel = p.type === 'game' || p.type === 'tool';
   const facts: [string, string | undefined][] = [
     ['Type', typeLabel[p.type]],
@@ -61,7 +62,23 @@ export default function ProjectPage() {
       ) : p.demo ? (
         <Demo project={p} />
       ) : embed ? (
-        <div className="video"><iframe src={embed} title={`${p.title} video`} loading="lazy" allowFullScreen /></div>
+        <>
+          <div className="video">
+            <iframe
+              src={embed}
+              title={`${p.title} video`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          {watchUrl && (
+            <a className="text-link" href={watchUrl} target="_blank" rel="noreferrer noopener">
+              Watch on YouTube ↗
+            </a>
+          )}
+        </>
       ) : (
         <Cover project={p} ratio="16 / 9" />
       )}

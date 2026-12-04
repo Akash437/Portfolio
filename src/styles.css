@@ -117,6 +117,19 @@ h3 { font-size: 1.25rem; }
 /* About */
 .about-teaser, .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 80px); border-top: 1px solid var(--color-border); }
 .about-grid { border-top: 0; }
+.about-intro { display: grid; align-content: start; gap: 12px; }
+.about-portrait, .about-teaser-photo { width: 100%; max-width: 280px; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.about-teaser-photo { max-width: 220px; margin-bottom: 12px; }
+.experience-section { border-top: 1px solid var(--color-border); }
+.experience-list { display: grid; gap: 14px; margin-top: 28px; }
+.experience-card { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.experience-heading { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+.experience-heading h3 { margin-bottom: 6px; }
+.experience-heading p { margin: 0; color: var(--color-text-muted); }
+.experience-heading .meta { text-align: right; white-space: nowrap; }
+.experience-sample { display: inline-block; margin-top: 16px; }
+.experience-card ul { margin: 18px 0 0; padding-left: 20px; color: var(--color-text-muted); }
+.experience-card li + li { margin-top: 8px; }
 .prose { max-width: 70ch; color: #c3c4b9; }
 .prose h2 { font-size: 1.5rem; margin: 32px 0 10px; color: var(--color-text); }
 .prose h3 { margin: 24px 0 8px; }
@@ -207,6 +220,7 @@ dd { margin: 0; font-size: 0.9rem; text-align: right; }
   .featured { grid-template-columns: 1fr; }
   .viewer { grid-template-columns: 1fr; }
   .project-grid, .about-teaser, .about-grid { grid-template-columns: 1fr; }
+  .about-grid.has-portrait { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .container { width: min(100% - 36px, 1280px); }

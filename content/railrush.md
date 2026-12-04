@@ -2,31 +2,40 @@
 # Copy this file into content/ and give it a unique name, e.g. my-game.md.
 title: RailRush
 type: game
-summary: A short description of the game.
-status: Prototype
-year: 2026
-platforms: [Android, Web]
+summary: A tile based path puzzel
+status: Published
+platforms: [Android]
 engine: Unity
 tools: [C#, Blender]
 tags: [puzzle, mobile]
-featured: false
-order: 10
+featured: true
+order: 9
 
 # Add files under public/ and paths relative to public/:
-# cover: images/my-game/cover.webp
-# slides:
-#   - type: image
-#     src: images/my-game/gameplay.webp
-#     alt: Describe what the screenshot shows
-#   - type: video
-#     src: https://www.youtube.com/watch?v=YOUR_VIDEO_ID
-#   - type: image
-#     src: images/my-game/level.webp
-#     alt: Describe the level shown
+cover: images/railrush/Cover.png
+slides:
+  - type: image
+    src: images/railrush/Cover.png
+    alt: RailRush
+  - type: image
+    src: images/railrush/1.png
+    alt: RailRush
+  - type: image
+    src: images/railrush/2.png
+    alt: RailRush
+  - type: image
+    src: images/railrush/3.png
+    alt: RailRush
+  - type: image
+    src: images/railrush/4.png
+    alt: RailRush
+  - type: image
+    src: images/railrush/5.png
+    alt: RailRush
 #
-# links:
-#   - label: Google Play
-#     url: https://play.google.com/store/apps/details?id=YOUR_PACKAGE
+links:
+  - label: Google Play
+    url: https://play.google.com/store/apps/details?id=com.vector3z.railrush
 #   - label: itch.io
 #     url: https://YOUR_USERNAME.itch.io/YOUR_GAME
 #   - label: Steam
@@ -39,16 +48,11 @@ order: 10
 #   note: Desktop browser recommended.
 ---
 
-> **Example:** Replace this text and the frontmatter with your own project details.
 
 ## Overview
 
-Describe the game and its design goals.
+All aboard! In Rail Rush, every track piece is part of the puzzle. Rotate the rails to connect the route, then watch the train roll. Plan your moves carefully to complete each level and earn up to three stars.
 
-## My contribution
+Take on a growing series of levels, tackle trickier boards, and return for a timed Daily Challenge. Need a hand? Use a hint to find the right track or undo a move to try a different plan.
 
-Explain what you built and, if it was a team project, what others contributed.
-
-## Technical challenges
-
-Describe an interesting problem and how you solved it.
+Can you find the perfect route and keep the train on track? Start solving in Rail Rush!

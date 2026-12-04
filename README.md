@@ -88,8 +88,26 @@ build cleanup do not hide files committed to Git. Any model marked `free` is pub
 
 ## Site settings
 
-[`src/site.ts`](src/site.ts) holds the email, social links and skills. Links marked `PLACEHOLDER` need
-real values. Replace `public/resume/Akash-Resume.pdf` with your resume.
+[`src/site.ts`](src/site.ts) holds the email, social links, skills, profile photo path and work
+experience. Links marked `PLACEHOLDER` need real values. To show a portrait, put the image in `public/`
+(for example `public/images/about/portrait.webp`) and set `profilePhoto` to
+`images/about/portrait.webp`. Add work-history entries to `experience` with the company, role, period
+and contribution bullet points; optionally add a `projectUrl` to link to a project. The experience
+section is hidden when the list is empty. Replace
+`public/resume/Akash-Resume.pdf` with your resume.
+
+```ts
+profilePhoto: 'images/about/portrait.webp',
+experience: [
+  {
+    company: 'Company name',
+    role: 'Your role',
+    period: '2022–2024',
+    contributions: ['Contribution or result', 'Another contribution'],
+    projectUrl: 'https://example.com/project', // optional
+  },
+],
+```
 
 ### Show or hide sections
 

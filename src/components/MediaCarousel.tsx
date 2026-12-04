@@ -22,6 +22,13 @@ export function youtubeEmbed(url: string): string | null {
   return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 }
 
+export function youtubeWatchUrl(url: string): string | null {
+  const embed = youtubeEmbed(url);
+  if (!embed) return null;
+  const id = new URL(embed).pathname.split('/').pop();
+  return id ? `https://www.youtube.com/watch?v=${id}` : null;
+}
+
 function projectSlides(project: Project): ProjectSlide[] {
   if (project.slides) return project.slides;
   const slides: ProjectSlide[] = [];
@@ -38,6 +45,7 @@ export default function MediaCarousel({ project }: { project: Project }) {
   const [index, setIndex] = useState(0);
   const slide = slides[index];
   const embed = slide?.type === 'video' ? youtubeEmbed(slide.src) : null;
+  const watchUrl = slide?.type === 'video' ? youtubeWatchUrl(slide.src) : null;
 
   if (!slide) return <Cover project={project} ratio="16 / 9" />;
 
@@ -47,34 +55,49 @@ export default function MediaCarousel({ project }: { project: Project }) {
         {slide.type === 'image' ? (
           <img src={asset(slide.src)} alt={slide.alt} />
         ) : embed ? (
-          <iframe src={embed} title={`${project.title} video ${index + 1}`} allowFullScreen />
+          <iframe
+            src={embed}
+            title={`${project.title} video ${index + 1}`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         ) : (
           <p className="carousel-error">This video URL is not a valid YouTube link: {slide.src}</p>
         )}
       </div>
-      {slides.length > 1 && (
+      {(slides.length > 1 || watchUrl) && (
         <div className="carousel-controls">
-          <button type="button" className="chip" onClick={() => setIndex((index + slides.length - 1) % slides.length)}>
-            ← Previous
-          </button>
-          <div className="carousel-pagination" role="group" aria-label="Choose slide">
-            {slides.map((item, i) => (
-              <button
-                type="button"
-                key={`${item.type}-${i}`}
-                className="carousel-page"
-                aria-label={`Show ${item.type} slide ${i + 1}`}
-                aria-current={i === index ? 'true' : undefined}
-                onClick={() => setIndex(i)}
-              >
-                <span aria-hidden="true" />
+          {slides.length > 1 && (
+            <>
+              <button type="button" className="chip" onClick={() => setIndex((index + slides.length - 1) % slides.length)}>
+                ← Previous
               </button>
-            ))}
-          </div>
-          <span className="meta carousel-count" aria-live="polite">{index + 1} / {slides.length}</span>
-          <button type="button" className="chip" onClick={() => setIndex((index + 1) % slides.length)}>
-            Next →
-          </button>
+              <div className="carousel-pagination" role="group" aria-label="Choose slide">
+                {slides.map((item, i) => (
+                  <button
+                    type="button"
+                    key={`${item.type}-${i}`}
+                    className="carousel-page"
+                    aria-label={`Show ${item.type} slide ${i + 1}`}
+                    aria-current={i === index ? 'true' : undefined}
+                    onClick={() => setIndex(i)}
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+              <span className="meta carousel-count" aria-live="polite">{index + 1} / {slides.length}</span>
+              <button type="button" className="chip" onClick={() => setIndex((index + 1) % slides.length)}>
+                Next →
+              </button>
+            </>
+          )}
+          {watchUrl && (
+            <a className="chip" href={watchUrl} target="_blank" rel="noreferrer noopener">
+              Watch on YouTube ↗
+            </a>
+          )}
         </div>
       )}
     </section>
