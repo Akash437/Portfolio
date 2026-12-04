@@ -14,8 +14,9 @@ npm run build    # type-check + production build into dist/
    example each for games, tools/assets, 3D art and experiments.
 2. Give the file a unique lowercase, hyphenated name such as `my-game.md`. The filename becomes the
    URL slug unless you set `slug` in the frontmatter; slugs must be unique across all content files.
-3. Put images, GLBs and demos in `public/` and reference them by path relative to `public/`. Replace
-   the example text and uncomment only the fields you need.
+3. Put preview images, free-to-publish GLBs and demos in `public/`; keep paid GLBs in
+   `public/models-private/` and reference paths relative to `public/`. Replace the example text and
+   uncomment only the fields you need.
 4. Commit and push. GitHub Actions rebuilds and publishes the site.
 
 Examples in `sample-content/` are not shown on the site until copied into `content/`. Experiment
@@ -34,7 +35,8 @@ entries are only visible when `playground` is enabled in the site settings.
 | `video` | YouTube URL (embedded via youtube-nocookie) |
 | `slides` | Optional ordered list of image and YouTube video slides for games and tools; overrides their `cover`, `video` and `gallery` in the carousel |
 | `links` | List of `label` / `url` (Google Play, itch.io, Steam, Asset Store…) |
-| `model` | `art` only: GLB path, e.g. `models/vehicle-001.glb`. Without it a placeholder shape is shown |
+| `modelAccess` | `art` only: `free` loads the GLB in Three.js; `paid` (default) shows `video`, `cover`, or `gallery` media instead |
+| `model` | `art` only: GLB path, e.g. `models/vehicle-001.glb`; used only when `modelAccess: free` |
 | `modelInfo` | `art` only: key/value pairs shown in the viewer panel (triangles, textures…) |
 | `demo` | `url` of a web build in `public/demos/<name>/index.html`, plus `controls` and `note`; playable games and experiments can use it |
 
@@ -62,11 +64,27 @@ slides:
 Video slides use YouTube URLs. Each image needs descriptive `alt` text. Videos load only when their
 slide is selected, and the carousel does not advance automatically.
 
-### 3D models
+### 3D art model visibility
 
-Export GLB, compressed with Draco or Meshopt (`gltf-transform optimize in.glb out.glb`). Models are
-scaled to fit and placed on the floor automatically, so no per-model setup is needed. The selected
-model loads automatically when the 3D gallery opens; the other models load only when selected.
+Set `modelAccess` in each art Markdown file:
+
+```yaml
+# Free to publish: the visitor gets the actual model and can download/extract it.
+modelAccess: free
+model: models/my-free-model.glb
+
+# Paid / not for redistribution: only show media, never load the model in the viewer.
+modelAccess: paid
+cover: images/my-model/preview.webp
+video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+gallery: [images/my-model/detail.webp]
+```
+
+`modelAccess` defaults to `paid` when omitted. `paid` entries use the project's `slides`, or fall back
+to `video`, `cover`, and `gallery` in that order. Production builds remove paid model files from
+`dist`; keep paid source models under the Git-ignored `public/models-private/` folder. Do not commit
+paid models to a public GitHub repository or put them in another public folder: the ignore rule and
+build cleanup do not hide files committed to Git. Any model marked `free` is public and downloadable.
 
 ## Site settings
 

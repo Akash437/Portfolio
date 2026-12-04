@@ -8,6 +8,7 @@ status: Finished
 tools: [Blender]
 tags: [vehicle, hard surface]
 order: 10
+modelAccess: free
 
 # Add files under public/ and paths relative to public/:
 # cover: images/my-model/cover.webp
@@ -15,17 +16,16 @@ model: models/Car_1.glb
 # gallery: [images/my-model/detail-1.webp, images/my-model/detail-2.webp]
 #
 # Optional details shown beneath the viewer:
-# modelInfo:
-#   Triangles: 12k
-#   Textures: 2k PBR
+modelInfo:
+  Triangles: 6k
+#   Textures: 2k
 #
 # links:
 #   - label: ArtStation
 #     url: https://www.artstation.com/artwork/YOUR_ARTWORK
 ---
 
-> **Example:** Replace this text and the frontmatter with your own artwork details.
 
 ## About the artwork
 
-Describe the idea, materials and process behind the model.
+This low poly car model is created for a game that I am working on, its called getaway blitz.

@@ -14,7 +14,7 @@ export default function Art() {
       <SectionHead
         kicker="3D art"
         title="3D Art & Models"
-        note="Select an object to explore it in 3D. Only the selected model loads."
+        note="Free models open in 3D; other work is shown as images or video."
       />
       {current && (
         <div className="art-gallery">

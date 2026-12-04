@@ -1,6 +1,7 @@
 import { parse } from 'yaml';
 
 export type ProjectType = 'game' | 'tool' | 'art' | 'experiment';
+export type ModelAccess = 'free' | 'paid';
 export type ProjectSlide =
   | { type: 'image'; src: string; alt: string }
   | { type: 'video'; src: string };
@@ -24,6 +25,7 @@ export interface Project {
   slides?: ProjectSlide[];
   links: { label: string; url: string }[];
   model?: string;
+  modelAccess: ModelAccess;
   modelInfo: Record<string, string>;
   demo?: { url: string; controls?: string; note?: string };
   body: string;
@@ -68,6 +70,13 @@ function parseFile(path: string, raw: string): Project | null {
   }
   const d = (parse(m[1]) ?? {}) as Record<string, any>;
   const slug = String(d.slug ?? path.split('/').pop()!.replace(/\.md$/, ''));
+  const modelAccess = d.modelAccess ?? 'paid';
+  if (modelAccess !== 'free' && modelAccess !== 'paid') {
+    throw new Error(`[content] ${path}: modelAccess must be "free" or "paid".`);
+  }
+  if (d.type === 'art' && modelAccess === 'free' && !d.model) {
+    console.warn(`[content] ${path}: modelAccess is free but no model path is set; showing media instead.`);
+  }
   return {
     slug,
     title: String(d.title ?? slug),
@@ -86,7 +95,8 @@ function parseFile(path: string, raw: string): Project | null {
     video: d.video,
     slides: parseSlides(d.slides, path),
     links: Array.isArray(d.links) ? d.links : [],
-    model: d.model,
+    model: modelAccess === 'free' ? d.model : undefined,
+    modelAccess,
     modelInfo: d.modelInfo ?? {},
     demo: d.demo,
     body: m[2].trim(),

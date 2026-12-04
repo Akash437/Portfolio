@@ -8,11 +8,18 @@ year: 2026
 tools: [Blender]
 tags: [vehicle, hard surface]
 order: 10
+modelAccess: paid
 
 # Add files under public/ and paths relative to public/:
 # cover: images/my-model/cover.webp
-# model: models/my-model.glb
+# model: models-private/my-model.glb
+# video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID
 # gallery: [images/my-model/detail-1.webp, images/my-model/detail-2.webp]
+#
+# Change modelAccess to free only if you are okay with the model being downloaded
+# by visitors. A free model also needs a model path:
+# modelAccess: free
+# model: models/my-free-model.glb
 #
 # Optional details shown beneath the viewer:
 # modelInfo:

@@ -174,6 +174,7 @@ dd { margin: 0; font-size: 0.9rem; text-align: right; }
 .art-gallery-details { margin-top: 24px; }
 .viewer { display: grid; grid-template-columns: 1.6fr 0.6fr; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; background: var(--color-surface); }
 .viewer--stacked { grid-template-columns: 1fr; }
+.viewer--media .viewer-stage { aspect-ratio: auto; background: transparent; }
 .art-gallery .viewer-stage > .media { height: 100%; aspect-ratio: auto !important; }
 .viewer-stage { position: relative; aspect-ratio: 16 / 10; background: #34362f; }
 .viewer-canvas { position: absolute; inset: 0; background: #fff; }

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Cover, Meta } from './ui';
+import MediaCarousel from './MediaCarousel';
 import type { Project } from '../content';
 
 // Load three.js only when the gallery is opened.
@@ -16,11 +17,14 @@ function webglAvailable() {
 
 export default function Viewer({ project }: { project: Project }) {
   const [supported] = useState(webglAvailable);
+  const showModel = project.modelAccess === 'free' && Boolean(project.model);
 
   return (
-    <div className="viewer viewer--stacked">
+    <div className={`viewer viewer--stacked${showModel ? '' : ' viewer--media'}`}>
       <div className="viewer-stage">
-        {supported ? (
+        {!showModel ? (
+          <MediaCarousel project={project} />
+        ) : supported ? (
           <Suspense fallback={<div className="viewer-loading">Loading viewer…</div>}>
             <ModelViewer project={project} />
           </Suspense>
