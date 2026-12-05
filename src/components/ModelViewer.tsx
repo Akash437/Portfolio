@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { asset } from '../site';
@@ -8,14 +8,7 @@ import type { Project } from '../content';
 const BG = '#ffffff';
 const TARGET: [number, number, number] = [0, 0.9, 0];
 
-const VIEWS: Record<string, [number, number, number]> = {
-  Default: [3.6, 2.2, 4.6],
-  Front: [0, 1.4, 5.6],
-  Side: [5.6, 1.4, 0],
-  Back: [0, 1.4, -5.6],
-  Top: [0, 6.2, 0.6],
-};
-type ViewName = 'Default' | 'Front' | 'Side' | 'Back' | 'Top';
+const DEFAULT_VIEW: [number, number, number] = [3.6, 2.2, 4.6];
 
 /** A circular floor that curves into a continuous wall around the model. */
 function Cyclorama() {
@@ -139,22 +132,9 @@ function PlaceholderModel({ shape }: { shape: number }) {
   );
 }
 
-function CameraRig({ view }: { view: { name: ViewName; n: number } }) {
-  const controls = useThree((s) => s.controls) as any;
-  const camera = useThree((s) => s.camera);
-  useEffect(() => {
-    if (!controls) return;
-    camera.position.set(...VIEWS[view.name]);
-    controls.target.set(...TARGET);
-    controls.update();
-  }, [view, controls, camera]);
-  return null;
-}
-
-function Scene({ project, autoRotate, view, onInteract }: {
+function Scene({ project, autoRotate, onInteract }: {
   project: Project;
   autoRotate: boolean;
-  view: { name: ViewName; n: number };
   onInteract: (active: boolean) => void;
 }) {
   return (
@@ -208,14 +188,12 @@ function Scene({ project, autoRotate, view, onInteract }: {
         onStart={() => onInteract(true)}
         onEnd={() => onInteract(false)}
       />
-      <CameraRig view={view} />
     </>
   );
 }
 
 export default function ModelViewer({ project }: { project: Project }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<{ name: ViewName; n: number }>({ name: 'Default', n: 0 });
   const [fullscreen, setFullscreen] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [resumeAt, setResumeAt] = useState(0);
@@ -249,31 +227,18 @@ export default function ModelViewer({ project }: { project: Project }) {
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [...VIEWS.Default], fov: 35 }}
+        camera={{ position: [...DEFAULT_VIEW], fov: 35 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         aria-label={`Interactive 3D view of ${project.title}. Drag to rotate, scroll to zoom.`}
       >
         <Scene
           project={project}
           autoRotate={!interacting && !reduced}
-          view={view}
           onInteract={handleInteract}
         />
       </Canvas>
 
       <div className="viewer-toolbar" role="toolbar" aria-label="Viewer controls">
-        <div className="viewer-group">
-          {(Object.keys(VIEWS) as ViewName[]).map((name) => (
-            <button
-              key={name}
-              type="button"
-              className="chip"
-              onClick={() => setView({ name, n: view.n + 1 })}
-            >
-              {name === 'Default' ? 'Reset' : name}
-            </button>
-          ))}
-        </div>
         <div className="viewer-group">
           <button type="button" className="chip" onClick={toggleFullscreen}>
             {fullscreen ? 'Exit full screen' : 'Full screen'}

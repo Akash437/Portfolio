@@ -19,14 +19,21 @@ export function youtubeEmbed(url: string): string | null {
     const parts = parsed.pathname.split('/');
     id = parts[1] === 'embed' || parts[1] === 'shorts' ? parts[2] : parsed.searchParams.get('v');
   }
-  return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+  if (!id || !/^[\w-]{11}$/.test(id)) return null;
+  const timestamp = parsed.searchParams.get('t') ?? parsed.searchParams.get('start');
+  if (timestamp === null) return `https://www.youtube-nocookie.com/embed/${id}`;
+  const match = /^(\d+)s?$/.exec(timestamp);
+  if (!match || !Number.isSafeInteger(Number(match[1]))) return null;
+  return `https://www.youtube-nocookie.com/embed/${id}?start=${Number(match[1])}`;
 }
 
 export function youtubeWatchUrl(url: string): string | null {
   const embed = youtubeEmbed(url);
   if (!embed) return null;
-  const id = new URL(embed).pathname.split('/').pop();
-  return id ? `https://www.youtube.com/watch?v=${id}` : null;
+  const parsed = new URL(embed);
+  const id = parsed.pathname.split('/').pop();
+  const start = parsed.searchParams.get('start');
+  return id ? `https://www.youtube.com/watch?v=${id}${start === null ? '' : `&t=${start}s`}` : null;
 }
 
 function projectSlides(project: Project): ProjectSlide[] {

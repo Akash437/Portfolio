@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { site } from '../site';
 
 const links = [
@@ -12,6 +12,7 @@ const links = [
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,18 @@ export default function Layout() {
                 {l.label}
               </NavLink>
             ))}
-            {site.sections.contact && <a className="contact-link" href={`mailto:${site.email}`}>Contact ↗</a>}
+            {site.sections.contact && (
+              <Link
+                className="contact-link"
+                to="/#contact"
+                onClick={() => {
+                  setOpen(false);
+                  if (pathname === '/') document.getElementById('contact')?.scrollIntoView();
+                }}
+              >
+                Contact ↗
+              </Link>
+            )}
           </nav>
         </div>
       </header>
@@ -45,7 +57,7 @@ export default function Layout() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>© {new Date().getFullYear()} {site.name} / {site.signature}</span>
+          <span>© {new Date().getFullYear()} {site.name}</span>
           <div className="socials">
             {site.social.map((s) => (
               <a key={s.label} href={s.url} target="_blank" rel="noreferrer noopener">

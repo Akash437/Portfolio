@@ -62,7 +62,8 @@ slides:
 ```
 
 Video slides use YouTube URLs. Each image needs descriptive `alt` text. Videos load only when their
-slide is selected, and the carousel does not advance automatically.
+slide is selected, and the carousel does not advance automatically. To start at a specific time, use
+seconds in the URL, for example `https://www.youtube.com/watch?v=VIDEO_ID&t=490s`.
 
 ### 3D art model visibility
 
@@ -92,9 +93,12 @@ build cleanup do not hide files committed to Git. Any model marked `free` is pub
 experience. Links marked `PLACEHOLDER` need real values. To show a portrait, put the image in `public/`
 (for example `public/images/about/portrait.webp`) and set `profilePhoto` to
 `images/about/portrait.webp`. Add work-history entries to `experience` with the company, role, period
-and contribution bullet points; optionally add a `projectUrl` to link to a project. The experience
-section is hidden when the list is empty. Replace
+and contribution bullet points; optionally add a link to a contribution or a `projectUrl` to link to
+a project. The experience section is hidden when the list is empty. Replace
 `public/resume/Akash-Resume.pdf` with your resume.
+
+The Contact link scrolls to the homepage contact section, which displays `email` as text and links to
+the LinkedIn entry in `social`; it does not open an email application.
 
 ```ts
 profilePhoto: 'images/about/portrait.webp',
@@ -103,7 +107,10 @@ experience: [
     company: 'Company name',
     role: 'Your role',
     period: '2022–2024',
-    contributions: ['Contribution or result', 'Another contribution'],
+    contributions: [
+      'Contribution or result',
+      { text: 'Another contribution', link: { label: 'View example', url: 'https://example.com' } },
+    ],
     projectUrl: 'https://example.com/project', // optional
   },
 ],

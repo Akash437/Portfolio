@@ -14,8 +14,8 @@ export default function About() {
         </div>
         <div className="prose">
           <p>
-            I'm {site.name}, a Senior Game Engineer at [x]cube LABS, part of PurpleTalk, based in {site.location}.
-            After hours, I build independent projects and bring the game ideas in my head to life.
+            I'm {site.name}, a Senior Game Engineer at [x]cube LABS, part of PurpleTalk, by day and an independent game
+            developer by night. Based in {site.location}, I build my own projects and bring game ideas to life.
           </p>
           <p>
             I enjoy taking a game from its first spark through to a playable experience, working across gameplay,
@@ -51,7 +51,18 @@ export default function About() {
                 </div>
                 {job.contributions.length > 0 && (
                   <ul>
-                    {job.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                    {job.contributions.map((contribution) => (
+                      <li key={typeof contribution === 'string' ? contribution : contribution.text}>
+                        {typeof contribution === 'string' ? contribution : (
+                          <>
+                            {contribution.text}{' '}
+                            <a className="experience-link" href={contribution.link.url} target="_blank" rel="noreferrer noopener">
+                              {contribution.link.label} <span aria-hidden>↗</span>
+                            </a>
+                          </>
+                        )}
+                      </li>
+                    ))}
                   </ul>
                 )}
                 {job.projectUrl && (

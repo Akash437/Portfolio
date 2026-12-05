@@ -89,14 +89,18 @@ export function Markdown({ children }: { children: string }) {
 
 export function ContactBlock() {
   if (!site.sections.contact) return null;
+  const linkedin = site.social.find((social) => social.label === 'LinkedIn');
 
   return (
-    <div className="contact">
+    <div id="contact" className="contact">
       <div className="container">
         <div className="eyebrow">Have something interesting in mind?</div>
         <h2>Let's make something worth playing.</h2>
+        <div className="contact-details">
+          <p>Email: {site.email}</p>
+          {linkedin && <p>LinkedIn: <a href={linkedin.url} target="_blank" rel="noreferrer noopener">{linkedin.url}</a></p>}
+        </div>
         <div className="contact-actions">
-          <a className="btn" href={`mailto:${site.email}`}>Get in touch <span aria-hidden>↗</span></a>
           <a className="btn" href={asset(site.resume)} download>Download resume <span aria-hidden>↓</span></a>
         </div>
       </div>

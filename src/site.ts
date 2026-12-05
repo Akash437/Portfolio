@@ -4,17 +4,17 @@ export type Experience = {
   company: string;
   role: string;
   period: string;
-  contributions: string[];
+  contributions: (string | { text: string; link: { label: string; url: string } })[];
   projectUrl?: string;
 };
 
 export const site = {
-  name: 'Akash',
+  name: 'Akash Gajbhiye',
   descriptor: 'Senior Game Engineer · Independent Game Developer',
   signature: 'Vector3z',
   location: 'India',
-  email: 'hello@yourdomain.com', // PLACEHOLDER
-  profilePhoto: '',
+  email: 'akashgaming@gmail.com',
+  profilePhoto: 'images/Profile/Profile.jpg',
   experience: [
     {
       company: 'PurpleTalk · [x]cube LABS',
@@ -22,7 +22,13 @@ export const site = {
       period: 'Mar 2022 – Present',
       contributions: [
         'Contributed as a Senior Game Engineer on Panini TCG games.',
-        'Worked as a Technical Artist on PurpleTalk NFT projects.',
+        {
+          text: 'Worked on technical art for Panini NFT cards using Three.js for web and Android and SceneKit for iOS.',
+          link: {
+            label: 'View Panini Bad Eggs NFT on OpenSea',
+            url: 'https://opensea.io/item/ethereum/0x23ae7a05f598fc234ee9dbef04033080dea8ab19/14381339258591263079',
+          },
+        },
       ],
     },
     {
@@ -30,8 +36,8 @@ export const site = {
       role: 'Unity 3D Developer',
       period: 'Jan 2019 – Mar 2022',
       contributions: [
-        'Led development of Unity-based 3D visualization software for exploring tiles and laminates in room designs.',
-        'Worked with Blender and 3D development.',
+        'Led development of the VisualEz and QuickLook tile visualizers from the start, including a VR module.',
+        'Worked across the Unity front end, 3D design, PHP backend, AWS and tile image upload tools.',
       ],
       projectUrl: 'https://www.visualez.com/Visualizer',
     },
@@ -45,7 +51,7 @@ export const site = {
       company: 'Manthan Studio',
       role: 'Game Programmer · Intern',
       period: 'Jun 2013 – Aug 2013',
-      contributions: ['Contributed to gameplay programming.'],
+      contributions: ['Worked on custom bike physics for the Dhoom:3 mobile game during my internship.'],
     },
   ] as Experience[],
   sections: {
@@ -58,11 +64,9 @@ export const site = {
   // Drop your PDF at public/resume/ using this file name.
   resume: 'resume/Akash-Resume.pdf',
   social: [
-    { label: 'GitHub', url: 'https://github.com/Akash437' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/akash-gajbhiye-75b9977b/' },
-    { label: 'ArtStation', url: 'https://www.artstation.com/your-handle' }, // PLACEHOLDER
-    { label: 'itch.io', url: 'https://your-handle.itch.io' }, // PLACEHOLDER
-    { label: 'Asset Store', url: 'https://assetstore.unity.com/publishers/00000' }, // PLACEHOLDER
+    { label: 'itch.io', url: 'https://vector3z.itch.io/' },
+    { label: 'Asset Store', url: 'https://assetstore.unity.com/publishers/142946' },
   ],
   skills: ['Unity', 'Unreal Engine', 'Blender', 'C#', 'C++', 'Three.js', 'Technical art'],
 };

@@ -18,13 +18,12 @@ export default function Home() {
       <section className="hero container">
         <div className="eyebrow accent">Senior Game Engineer · PurpleTalk</div>
         <h1>
-          Game engineer<span className="accent">.</span>
-          <br />
-          <em>Indie developer after hours.</em>
+          Game Developer
         </h1>
+        <p className="hero-skills">Unity · Unreal Engine · Three.js · 3D Art (Blender)</p>
         <p className="lead">
-          I'm a Senior Game Engineer at PurpleTalk. After hours, I bring the game ideas in my head to life, turning
-          them into playable experiences.
+          At PurpleTalk, I'm a Senior Game Engineer. By night, I bring my own game ideas to life, turning them into
+          playable experiences.
         </p>
         <div className="actions">
           {site.sections.work && <Link className="btn primary" to="/work">Explore my work <span aria-hidden>↘</span></Link>}
@@ -104,8 +103,8 @@ export default function Home() {
         </div>
         <div>
           <p className="lead">
-            I'm {site.name}, a Senior Game Engineer at PurpleTalk and an independent game developer after hours. I turn
-            ideas into playable experiences while continuing to grow as a game engineer.
+            I'm {site.name}, a Senior Game Engineer at PurpleTalk by day and an independent game developer by night.
+            I turn ideas into playable experiences while continuing to grow as a game engineer.
           </p>
           <div className="actions">
             <Link className="btn" to="/about">More about me <span aria-hidden>↗</span></Link>

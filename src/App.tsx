@@ -9,18 +9,22 @@ import About from './pages/About';
 import ProjectPage from './pages/ProjectPage';
 import { site } from './site';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+function ScrollOnNavigation() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (pathname === '/' && hash === '#contact' && site.sections.contact) {
+      document.getElementById('contact')?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
   return null;
 }
 
 export default function App() {
   return (
     <HashRouter>
-      <ScrollToTop />
+      <ScrollOnNavigation />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -28,6 +32,7 @@ export default function App() {
           <Route path="art" element={site.sections.art ? <Art /> : <Navigate to="/" replace />} />
           <Route path="playground" element={site.sections.playground ? <Playground /> : <Navigate to="/" replace />} />
           <Route path="about" element={site.sections.about ? <About /> : <Navigate to="/" replace />} />
+          <Route path="contact" element={<Navigate to={site.sections.contact ? '/#contact' : '/'} replace />} />
           <Route path="p/:slug" element={<ProjectPage />} />
           <Route path="*" element={<Home />} />
         </Route>
