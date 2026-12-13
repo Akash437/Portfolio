@@ -12,7 +12,7 @@ modelAccess: free
 
 # Add files under public/ and paths relative to public/:
 cover: images/cars/car_raptors_cover.png
-model: models/car_1.glb
+model: models/Car_1.glb
 # gallery: [images/my-model/detail-1.webp, images/my-model/detail-2.webp]
 #
 # Optional details shown beneath the viewer:
